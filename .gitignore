@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Web build outputs
+dist/
+build/
+.vite/
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python research environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Embedded development
+.pio/
+*.elf
+*.bin
+*.hex
+*.map
+sdkconfig.old
+
+# Local tooling
+.vscode/
+.idea/
+.wrangler/
+*.local
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+~$*
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
