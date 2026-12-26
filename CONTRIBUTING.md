@@ -1,1 +1,3 @@
 # Contributing to VEYRA
+
+Discuss proposed work through a GitHub issue. Identify the affected layer, expected behavior and validation method. Keep changes small and preserve original source separately from maintained code. Use a branch for experiments and submit a focused pull request. Do not commit credentials, real vehicle identifiers or unapproved team material. Label simulated data and untested claims. Include test commands and actual results; update the changelog and relevant specifications. Licensing and original team permissions are pending; confirm rights before submitting third-party material.
