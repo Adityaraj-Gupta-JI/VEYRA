@@ -1,0 +1,103 @@
+{
+  "network_id": "veyra-simulation",
+  "timestamp_utc": "2026-08-19T00:00:00Z",
+  "mapping_context": {
+    "coordinate_system": "relative_meters",
+    "position_basis": "illustrative"
+  },
+  "nodes": [
+    {
+      "id": "esp32_A_MAC",
+      "role": "origin",
+      "position_relative": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": {
+        "battery_pct": 98,
+        "is_active": true
+      }
+    },
+    {
+      "id": "esp32_B_MAC",
+      "role": "x_axis",
+      "position_relative": {
+        "x": 5.2,
+        "y": 0.0
+      },
+      "status": {
+        "battery_pct": 85,
+        "is_active": true
+      }
+    },
+    {
+      "id": "esp32_C_MAC",
+      "role": "plane_reference",
+      "position_relative": {
+        "x": 2.1,
+        "y": 4.8
+      },
+      "status": {
+        "battery_pct": 42,
+        "is_active": true
+      }
+    },
+    {
+      "id": "esp32_D_MAC",
+      "role": "mapped_node",
+      "position_relative": {
+        "x": -1.5,
+        "y": 6.2
+      },
+      "status": {
+        "battery_pct": 77,
+        "is_active": true
+      }
+    }
+  ],
+  "connection_tree": [
+    {
+      "edge_id": "link_A_B",
+      "source": "esp32_A_MAC",
+      "target": "esp32_B_MAC",
+      "metrics": {
+        "distance_m": 5.2,
+        "rssi_dbm": -45,
+        "method": "simulated"
+      }
+    },
+    {
+      "edge_id": "link_A_C",
+      "source": "esp32_A_MAC",
+      "target": "esp32_C_MAC",
+      "metrics": {
+        "distance_m": 5.24,
+        "rssi_dbm": -48,
+        "method": "simulated"
+      }
+    },
+    {
+      "edge_id": "link_B_C",
+      "source": "esp32_B_MAC",
+      "target": "esp32_C_MAC",
+      "metrics": {
+        "distance_m": 5.7,
+        "rssi_dbm": -52,
+        "method": "simulated"
+      }
+    },
+    {
+      "edge_id": "link_C_D",
+      "source": "esp32_C_MAC",
+      "target": "esp32_D_MAC",
+      "metrics": {
+        "distance_m": 3.86,
+        "rssi_dbm": -38,
+        "method": "simulated"
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "provenance": "simulation",
+  "uptime_ms": null
+}

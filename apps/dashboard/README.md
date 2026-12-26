@@ -1,3 +1,2 @@
-# Dashboard
-
-Recovered JSX uses React and lucide-react and provides topology, configuration and JSON views. Source integration and dependency setup are pending S02. Public mode must use explicit simulation; local mode may poll the ESP32 HTTP endpoint. Replace unsafe HTML highlighting with text rendering. Document actual build commands after setup. HTTPS-to-local-HTTP access depends on browser policy; do not promise hosted hardware access.
+# VEYRA dashboard
+Recovered React interface with Tailwind CSS and Lucide icons. From this directory use Node.js 22: `npm install`, `npm test`, `npm run build`, `npm run dev`. Open http://localhost:5173. Simulation is default; the four-node example is static except for its display timestamp. Select nodes or edges and inspect raw JSON. Hardware mode is local HTTP only and uses 192.168.4.1/data. Failed requests clear data; no simulated fallback is shown as hardware. Production HTTPS uses simulation only. Cloudflare Pages can build from this directory using `npm run build` and publish `dist`; deployment is deferred. Dependency installation and browser checks are pending.
