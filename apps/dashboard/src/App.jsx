@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Wifi, Activity, Settings, Box, Database, RefreshCw, Cpu, 
-  Battery, BatteryCharging, Zap, Map as MapIcon, Crosshair, 
+import {
+  Wifi, Activity, Settings, Box, Database, RefreshCw, Cpu,
+  Battery, BatteryCharging, Zap, Map as MapIcon, Crosshair,
   Server, Info, ChevronRight, ChevronDown, Copy, CheckCircle2, AlertCircle
 } from 'lucide-react';
 
@@ -51,14 +51,14 @@ const MeshTopologyView = ({ data, selectedNode, setSelectedNode, selectedEdge, s
   const rangeX = (maxX - minX) || 1;
   const rangeY = (maxY - minY) || 1;
   const SVG_SIZE = 1000;
-  const PADDING_FACTOR = 0.7; 
+  const PADDING_FACTOR = 0.7;
   const scale = Math.min((SVG_SIZE * PADDING_FACTOR) / rangeX, (SVG_SIZE * PADDING_FACTOR) / rangeY);
   const offsetX = (SVG_SIZE - (rangeX * scale)) / 2;
   const offsetY = (SVG_SIZE - (rangeY * scale)) / 2;
 
   const getPos = (x, y) => ({
     cx: (x - minX) * scale + offsetX,
-    cy: SVG_SIZE - ((y - minY) * scale + offsetY) 
+    cy: SVG_SIZE - ((y - minY) * scale + offsetY)
   });
 
   return (
@@ -68,16 +68,16 @@ const MeshTopologyView = ({ data, selectedNode, setSelectedNode, selectedEdge, s
           const source = nodes.find(n => n.id === edge.source);
           const target = nodes.find(n => n.id === edge.target);
           if (!source || !target) return null;
-          
+
           const sPos = getPos(source.position_relative.x, source.position_relative.y);
           const tPos = getPos(target.position_relative.x, target.position_relative.y);
           const isSelected = selectedEdge?.edge_id === edge.edge_id;
-          
+
           const rssi = edge.metrics.rssi_dbm;
-          let strokeColor = '#CBD5E1'; 
-          if (rssi > -50) strokeColor = '#0052CC'; 
-          else if (rssi > -70) strokeColor = '#60A5FA'; 
-          else strokeColor = '#FBBF24'; 
+          let strokeColor = '#CBD5E1';
+          if (rssi > -50) strokeColor = '#0052CC';
+          else if (rssi > -70) strokeColor = '#60A5FA';
+          else strokeColor = '#FBBF24';
 
           return (
             <g key={edge.edge_id} onClick={() => {setSelectedEdge(edge); setSelectedNode(null);}} className="cursor-pointer">
@@ -95,7 +95,7 @@ const MeshTopologyView = ({ data, selectedNode, setSelectedNode, selectedEdge, s
           const pos = getPos(node.position_relative.x, node.position_relative.y);
           const isOrigin = node.role === 'origin';
           const isSelected = selectedNode?.id === node.id;
-          
+
           return (
             <g key={node.id} transform={`translate(${pos.cx}, ${pos.cy})`} onClick={() => {setSelectedNode(node); setSelectedEdge(null);}} className="cursor-pointer group">
               {isSelected && <circle r="48" fill="none" stroke="#FFD6C0" strokeWidth="6" className="animate-pulse" />}
@@ -113,7 +113,7 @@ const MeshTopologyView = ({ data, selectedNode, setSelectedNode, selectedEdge, s
           );
         })}
       </svg>
-      
+
       {data.mapping_context?.absolute_anchor && (
         <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm p-3 rounded-xl border border-gray-200 shadow-sm pointer-events-none">
           <div className="flex items-center gap-2 text-xs font-semibold text-gray-500 mb-1">
@@ -129,22 +129,22 @@ const MeshTopologyView = ({ data, selectedNode, setSelectedNode, selectedEdge, s
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('home'); 
-  const [dataMode, setDataMode] = useState('mesh'); 
-  
+  const [activeTab, setActiveTab] = useState('home');
+  const [dataMode, setDataMode] = useState('mesh');
+
   const [config, setConfig] = useState({
     ssid: 'VEYRA_LAB',
     ip: '192.168.4.1',
     port: '80',
     endpoint: '/data',
     interval: 2000,
-    useMock: true 
+    useMock: true
   });
 
   const [networkData, setNetworkData] = useState(MOCK_PAYLOAD);
-  const [status, setStatus] = useState('simulation'); 
+  const [status, setStatus] = useState('simulation');
   const [lastUpdate, setLastUpdate] = useState(new Date());
-  
+
   const [selectedNode, setSelectedNode] = useState(null);
   const [selectedEdge, setSelectedEdge] = useState(null);
 
@@ -195,7 +195,7 @@ export default function App() {
             <div className="flex items-center gap-1.5 text-xs font-medium">
               <span className={`w-2 h-2 rounded-full ${status === 'connected' ? 'bg-green-500' : status === 'error' ? 'bg-red-500' : 'bg-yellow-500 animate-pulse'}`}></span>
               <span className={status === 'error' ? 'text-red-500' : 'text-gray-500'}>
-                {status === 'simulation' ? 'SIMULATION • Synthetic data' : status === 'connected' ? `Hardware • ${config.ip}` : 
+                {status === 'simulation' ? 'SIMULATION • Synthetic data' : status === 'connected' ? `Hardware • ${config.ip}` :
                  status === 'connecting' ? 'Syncing...' : 'Connection Lost'}
               </span>
             </div>
@@ -265,7 +265,7 @@ export default function App() {
               </div>
             </div>
 
-            <button 
+            <button
               onClick={() => setActiveTab('mesh')}
               className="w-full py-4 bg-[#0052CC] hover:bg-[#003E99] text-white rounded-xl font-semibold shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2"
             >
@@ -283,12 +283,12 @@ export default function App() {
 
             {dataMode === 'mesh' ? (
               <div className="flex flex-col gap-4">
-                <MeshTopologyView 
-                  data={networkData} 
+                <MeshTopologyView
+                  data={networkData}
                   selectedNode={selectedNode} setSelectedNode={setSelectedNode}
                   selectedEdge={selectedEdge} setSelectedEdge={setSelectedEdge}
                 />
-                
+
                 {selectedEdge && <div className="bg-white p-4 rounded-xl border"><strong>{selectedEdge.source} → {selectedEdge.target}</strong><p>{selectedEdge.metrics.distance_m.toFixed(2)} m · {selectedEdge.metrics.rssi_dbm} dBm · {selectedEdge.metrics.method}</p></div>}
                 {selectedNode && (
                   <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-lg flex flex-col gap-3">
@@ -304,7 +304,7 @@ export default function App() {
                       </div>
                       <button onClick={() => setSelectedNode(null)} className="p-1 text-gray-400 hover:text-gray-800"><ChevronDown size={20}/></button>
                     </div>
-                    
+
                     <div className="grid grid-cols-2 gap-4 pt-1">
                       <div>
                         <p className="text-xs text-gray-500 mb-1">Battery Level</p>
