@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VEYRA topology v1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "network_id",
+    "provenance",
+    "timestamp_utc",
+    "uptime_ms",
+    "mapping_context",
+    "nodes",
+    "connection_tree"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "network_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "provenance": {
+      "enum": [
+        "simulation",
+        "hardware"
+      ]
+    },
+    "timestamp_utc": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "uptime_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "mapping_context": {
+      "type": "object",
+      "properties": {
+        "coordinate_system": {
+          "const": "relative_meters"
+        },
+        "absolute_anchor": {
+          "type": "null"
+        },
+        "position_basis": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "coordinate_system"
+      ]
+    },
+    "nodes": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "position_relative": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ]
+          },
+          "status": {
+            "type": "object",
+            "properties": {
+              "is_active": {
+                "type": "boolean"
+              },
+              "battery_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "is_active",
+              "battery_pct"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "position_relative",
+          "status"
+        ]
+      }
+    },
+    "connection_tree": {
+      "type": "array",
+      "maxItems": 1024,
+      "items": {
+        "type": "object",
+        "properties": {
+          "edge_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "distance_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "rssi_dbm": {
+                "type": "number",
+                "minimum": -127,
+                "maximum": 0
+              },
+              "method": {
+                "enum": [
+                  "simulated",
+                  "wifi_rssi"
+                ]
+              }
+            },
+            "required": [
+              "distance_m",
+              "rssi_dbm",
+              "method"
+            ]
+          }
+        },
+        "required": [
+          "edge_id",
+          "source",
+          "target",
+          "metrics"
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "provenance": {
+            "const": "simulation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "timestamp_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "uptime_ms": {
+            "type": "null"
+          },
+          "connection_tree": {
+            "items": {
+              "properties": {
+                "metrics": {
+                  "properties": {
+                    "method": {
+                      "const": "simulated"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provenance": {
+            "const": "hardware"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "timestamp_utc": {
+            "type": "null"
+          },
+          "uptime_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "connection_tree": {
+            "items": {
+              "properties": {
+                "metrics": {
+                  "properties": {
+                    "method": {
+                      "const": "wifi_rssi"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

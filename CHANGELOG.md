@@ -1,10 +1,15 @@
 # Changelog
 
+## Unreleased — research and security
+- Record security checkpoint `7709092`: Vite 6.4.6, PostCSS 8.5.35, 8/8 tests, successful build and zero audit findings.
+- Add master specification, research roadmap and structural topology schema.
+- Deployment, CI and tags deferred.
+
 ## Unreleased — prototype recovery
 - Recover React dashboard and versioned topology fixture.
 - Add safe JSON rendering, explicit simulation, local polling and validation tests.
 - Recover lab firmware with configuration and input checks.
-- Build and physical validation pending.
+- Build subsequently passed; physical validation remains pending.
 
 ## Unreleased — documentation recovery (2026-12-26)
 - Establish architecture, requirements, research notes and validation criteria.

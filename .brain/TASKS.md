@@ -1,12 +1,12 @@
 # Task registry
 
-| ID | Task | State | Acceptance |
-|---|---|---|---|
-| S00 | Foundation | Complete | Local and remote hashes match in supplied log |
-| S01 | Documentation | Complete | Verified commit 7c10f90 |
-| S02-A | Protocol | Review | Validated fixtures and versioned contract |
-| S02-B | Dashboard | Review | Local build, safe rendering, explicit simulation |
-| S02-C | Firmware | Review | Documented configuration and compile evidence or explicit blocker |
-| S03 | Scalability | Pending | Research plan and measurable experiments |
-| S04 | Explainer | Pending | Accessible two-minute walkthrough |
-| S05 | Closure | Pending | Verified release, deployment and checkpoint |
+| ID | State | Evidence or next gate |
+|---|---|---|
+| S00 | Complete | 34f2113 |
+| S01 | Complete | 7c10f90 |
+| S02 | Software recovery accepted | 659d371; firmware draft only |
+| SEC | Complete | 7709092; 8 tests, build, both audits clean |
+| S03 | Review | Master docs and schema; local commit pending |
+| S04 | Pending | Offline HTML explainer |
+| S05 | Pending | Git verification and closure |
+| FUTURE | Deferred | Browser acceptance, firmware compile, physical experiments, deployment |

@@ -10,7 +10,7 @@ Traffic intelligence, shared at the edge.
 VEYRA explores how nearby vehicles can exchange observations without continuous cloud connectivity. Each vehicle is intended to act as an edge node. Shared observations could support a local traffic-state map. The project originated as a 2026 SIH-related concept and presentation, addressing problem statement 87 as recorded in the original project material.
 
 ## Current status
-This repository is under recovery. The original concept, presentation, draft ESP32 firmware, React dashboard source and example JSON exist. Physical communication, sensing and localization have not been demonstrated. Maintained dashboard, protocol example and firmware source are included. Local build and hardware verification remain pending.
+This repository is under recovery. The original concept, presentation, draft ESP32 firmware, React dashboard source and example JSON exist. Physical communication, sensing and localization have not been demonstrated. Maintained dashboard, protocol example and firmware source are included. Local production build and eight protocol tests passed; both npm audits reported zero vulnerabilities at the security checkpoint. Browser interaction acceptance, firmware compilation and physical verification remain pending.
 
 ![Prototype and target architecture](assets/diagrams/architecture.svg)
 
@@ -18,9 +18,12 @@ This repository is under recovery. The original concept, presentation, draft ESP
 |---|---|
 | Local Wi-Fi / HTTP exchange | Draft firmware |
 | RSSI distance estimation | Draft algorithm |
-| Network visualization | Recovered React source; build pending |
+| Network visualization | Recovered React source; build passed |
 | Anchor-free 2D localization | Research concept |
 | Multi-hop gossip and traffic sensing | Proposed |
+
+## Master documentation
+Read the [master project specification](docs/MASTER_PROJECT.md), [research roadmap](docs/roadmap/ROADMAP.md) and [resumption guide](docs/guides/RESUME_DEVELOPMENT.md).
 
 ## Repository guide
 | Path | Purpose |
