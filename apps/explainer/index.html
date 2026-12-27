@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>VEYRA — Traffic intelligence, shared at the edge</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #101c2b;
+            --panel: #17283a;
+            --ink: #f0f5fa;
+            --muted: #a9c3d6;
+            --cyan: #50d5e8;
+            --line: #304559
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.65 system-ui, sans-serif
+        }
+
+        main,
+        nav,
+        footer {
+            max-width: 1160px;
+            margin: auto;
+            padding: 24px
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+
+        a {
+            color: var(--cyan)
+        }
+
+        nav a {
+            text-decoration: none
+        }
+
+        nav div {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+
+        .brand {
+            letter-spacing: .35em;
+            font-weight: 800
+        }
+
+        section {
+            padding: 64px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+            align-items: center;
+            min-height: 70vh;
+            border: 0
+        }
+
+        h1 {
+            font-size: clamp(42px, 6vw, 80px);
+            line-height: 1.04;
+            letter-spacing: -.055em;
+            margin: 18px 0
+        }
+
+        h2 {
+            font-size: clamp(28px, 4vw, 44px);
+            line-height: 1.15;
+            letter-spacing: -.035em;
+            margin: 10px 0 24px
+        }
+
+        h3 {
+            margin: 0 0 8px
+        }
+
+        p {
+            color: var(--muted)
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font: 700 12px/1.5 monospace;
+            letter-spacing: .15em;
+            text-transform: uppercase
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px
+        }
+
+        .metric {
+            padding: 18px;
+            border-top: 2px solid var(--cyan);
+            background: var(--panel)
+        }
+
+        strong.big {
+            display: block;
+            font-size: 32px;
+            color: var(--cyan)
+        }
+
+        button,
+        .button {
+            display: inline-block;
+            background: var(--cyan);
+            color: #101c2b;
+            border: 0;
+            border-radius: 7px;
+            padding: 10px 16px;
+            font: inherit;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 4px
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            display: block
+        }
+
+        label {
+            display: block;
+            margin: 12px 0
+        }
+
+        input[type=range] {
+            width: 100%;
+            accent-color: var(--cyan)
+        }
+
+        output {
+            color: var(--cyan);
+            font-family: monospace
+        }
+
+        small {
+            color: var(--muted)
+        }
+
+        .steps {
+            display: grid;
+            gap: 12px
+        }
+
+        .step {
+            border-left: 2px solid var(--cyan);
+            padding: 10px 18px;
+            background: var(--panel)
+        }
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center
+        }
+
+        .flow span {
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 6px
+        }
+
+        .flow b {
+            color: var(--cyan)
+        }
+
+        .pulse {
+            animation: pulse 2s infinite
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: .25
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                scroll-behavior: auto !important;
+                animation: none !important
+            }
+        }
+
+        @media(max-width:760px) {
+
+            .hero,
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .metrics {
+                grid-template-columns: 1fr 1fr
+            }
+
+            section {
+                padding: 40px 0
+            }
+
+            main,
+            nav,
+            footer {
+                padding: 18px
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black
+            }
+
+            p,
+            small {
+                color: #333
+            }
+
+            .panel,
+            .metric,
+            .step {
+                background: #eee;
+                color: black
+            }
+
+            nav,
+            button {
+                display: none
+            }
+
+            section {
+                break-inside: avoid
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav><a class="brand" href="#top">VEYRA</a>
+        <div><a href="#network">Network</a><a href="#localization">Localization</a><a href="#roadmap">Roadmap</a><a
+                href="https://github.com/Adityaraj-Gupta-JI/VEYRA">GitHub ↗</a></div>
+    </nav>
+    <main id="top">
+        <section class="hero">
+            <div>
+                <div class="eyebrow">SIH 2026 · PS87 · Research demonstrator</div>
+                <h1>Every vehicle sees.<br>Every vehicle shares.</h1>
+                <p>Exploring decentralized vehicle-to-vehicle communication and localized traffic mapping without
+                    continuous cloud connectivity.</p><a class="button" href="#network">Explore the concept</a>
+                <p><small>Concept and software recovery · Not a validated automotive system</small></p>
+            </div>
+            <div class="panel">
+                <div class="eyebrow">01 / Synthetic network</div><svg id="networkSvg" viewBox="0 0 480 320" role="img"
+                    aria-label="Illustrative moving vehicles and proximity links">
+                    <defs>
+                        <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                            <path d="M24 0H0V24" fill="none" stroke="#304559" stroke-width=".7" />
+                        </pattern>
+                    </defs>
+                    <rect width="480" height="320" fill="url(#grid)" />
+                    <path d="M0 110H480M0 220H480" stroke="#304559" stroke-width="65" />
+                    <path d="M0 110H480M0 220H480" stroke="#a9c3d6" stroke-dasharray="12 12" opacity=".4" />
+                    <g id="links" />
+                    <g id="cars" />
+                </svg><button id="motion" type="button">Pause motion</button> <small id="linkCount"
+                    aria-live="off"></small>
+            </div>
+        </section>
+        <section id="network">
+            <div class="eyebrow">02 / The problem</div>
+            <h2>Local observations, shared context.</h2>
+            <div class="grid">
+                <article class="panel">
+                    <h3>Why explore V2V?</h3>
+                    <p>Individual vehicles have limited observation ranges. VEYRA investigates whether nearby nodes can
+                        exchange observations and reconstruct a useful local picture without depending on a continuous
+                        cloud connection.</p>
+                </article>
+                <article class="panel">
+                    <h3>What exists today?</h3>
+                    <p>A React topology dashboard with a four-node synthetic fixture, a versioned JSON contract and
+                        draft ESP32 master–peer firmware. The animated network above is illustrative, not a radio or
+                        traffic simulator.</p>
+                </article>
+            </div>
+        </section>
+        <section>
+            <div class="eyebrow">03 / Architecture</div>
+            <h2>From communication to perception.</h2>
+            <div class="grid">
+                <div class="panel">
+                    <h3>Recovered baseline</h3>
+                    <div class="flow"><span>ESP32 peer</span><b>→</b><span>SoftAP master</span><b>→</b><span>HTTP
+                            JSON</span><b>→</b><span>Dashboard</span></div>
+                    <p>Draft firmware: RSSI updates every 2 seconds; peer expiry after 15 seconds. Position is assumed
+                        on the X axis, not measured. Hardware operation is unverified.</p>
+                </div>
+                <div class="panel">
+                    <h3>Proposed research architecture</h3>
+                    <div class="flow">
+                        <span>Sense</span><b>→</b><span>Communicate</span><b>→</b><span>Aggregate</span><b>→</b><span>Localize</span><b>→</b><span>Fuse</span><b>→</b><span>Visualize</span>
+                    </div>
+                    <p>Future work: calibrated ranging, multi-hop exchange, uncertainty-aware estimation and cooperative
+                        traffic perception.</p>
+                </div>
+            </div>
+        </section>
+        <section id="localization">
+            <div class="eyebrow">04 / Interactive research lab</div>
+            <h2>Reconstruct a triangle from distances.</h2>
+            <div class="grid">
+                <div class="panel"><svg id="triangle" viewBox="0 0 400 340" role="img"
+                        aria-label="Relative coordinate triangle">
+                        <rect width="400" height="340" fill="url(#grid)" />
+                        <path d="M20 170H380" stroke="#a9c3d6" stroke-dasharray="5 5" />
+                        <g id="geometry" />
+                    </svg><small>Equal scale on both axes. Coordinates are relative, not GPS.</small></div>
+                <div class="panel"><label>Distance AB (m): <output id="abO"></output><input id="ab" type="range" min="2"
+                            max="8" step=".1" value="5.2"></label><label>Distance AC (m): <output
+                            id="acO"></output><input id="ac" type="range" min="1" max="9" step=".1"
+                            value="5.2"></label><label>Distance BC (m): <output id="bcO"></output><input id="bc"
+                            type="range" min="1" max="9" step=".1" value="5.7"></label><label><input id="reflect"
+                            type="checkbox"> Reflect across baseline</label>
+                    <p id="result" aria-live="polite"></p><small>x = (AB² + AC² − BC²) / (2AB)<br>y = ±√(AC² −
+                        x²)<br>Distances cannot resolve absolute orientation or reflection.</small>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="eyebrow">05 / Scale model</div>
+            <h2>How much does the network grow?</h2>
+            <div class="grid">
+                <div class="panel"><label>Nodes: <output id="nO"></output><input id="n" type="range" min="10" max="500"
+                            step="10" value="100"></label><label>Average neighbors: <output id="kO"></output><input
+                            id="k" type="range" min="2" max="20" step="2" value="8"></label><label>Updates per second:
+                        <output id="fO"></output><input id="f" type="range" min="1" max="10"
+                            value="2"></label><label>Payload bytes: <output id="pO"></output><input id="p" type="range"
+                            min="100" max="1000" step="100" value="200"></label></div>
+                <div class="panel">
+                    <div>Complete graph<strong class="big" id="full"></strong></div>
+                    <div>Approximate sparse graph<strong class="big" id="sparse"></strong></div>
+                    <div>Originated payload<strong class="big" id="rate"></strong></div><small>Analytical estimate;
+                        excludes headers, forwarding, retransmission and contention. Not measured throughput.</small>
+                </div>
+            </div>
+        </section>
+        <section id="roadmap">
+            <div class="eyebrow">06 / Development gates</div>
+            <h2>A research platform, built in phases.</h2>
+            <div class="steps">
+                <div class="step">
+                    <h3>00 — Software recovery</h3>Dashboard, protocol, draft firmware and documentation.
+                </div>
+                <div class="step">
+                    <h3>01 — Physical link</h3>Compile both roles; measure delivery, latency and calibrated RSSI.
+                </div>
+                <div class="step">
+                    <h3>02 — Relative localization</h3>Known geometry, three or more nodes, error and ambiguity
+                    analysis.
+                </div>
+                <div class="step">
+                    <h3>03 — Distributed networking</h3>Multi-hop delivery, bounded overhead and failure recovery.
+                </div>
+                <div class="step">
+                    <h3>04 — Cooperative perception</h3>Controlled moving-node trials, ground truth and fusion metrics.
+                </div>
+                <div class="step">
+                    <h3>05 — VEYRA Core</h3>Modular integrated laboratory platform and repeatable evaluation.
+                </div>
+            </div>
+            <p>These are proposed gates, not scheduled commitments. No road trials are authorized.</p>
+        </section>
+        <section>
+            <div class="eyebrow">07 / Verified checkpoint</div>
+            <h2>Evidence before claims.</h2>
+            <div class="metrics">
+                <div class="metric"><strong class="big">8/8</strong>Protocol tests</div>
+                <div class="metric"><strong class="big">2.91s</strong>Production build</div>
+                <div class="metric"><strong class="big">0</strong>npm audit findings</div>
+                <div class="metric"><strong class="big">2/9</strong>Provisional system TRL</div>
+            </div>
+            <p>Terminal evidence at commit <code>7709092</code>, 26 December 2026. Firmware compilation, browser
+                interaction acceptance and physical experiments remain unverified. This is not collision avoidance,
+                vehicle control or a safety-certified V2X system.</p><a class="button"
+                href="https://github.com/Adityaraj-Gupta-JI/VEYRA">Explore repository ↗</a> <a
+                href="https://github.com/Adityaraj-Gupta-JI/VEYRA/blob/main/docs/MASTER_PROJECT.md">Master specification
+                ↗</a>
+        </section>
+    </main>
+    <footer>VEYRA · Traffic intelligence, shared at the edge. <small>Offline presentation; external repository links
+            require internet access.</small></footer>
+    <script>
+        'use strict'; const $ = id => document.getElementById(id); const ns = 'http://www.w3.org/2000/svg'; function el(tag, attrs, text) { const e = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text !== undefined) e.textContent = text; return e } let running = !matchMedia('(prefers-reduced-motion: reduce)').matches, t = 0, last = 0; const vehicles = [[60, 110, 22], [190, 110, 16], [350, 110, 12], [100, 220, -15], [290, 220, -20]]; function draw() { const pts = vehicles.map(([x, y, v]) => [((x + v * t) % 480 + 480) % 480, y]); $('links').replaceChildren(); $('cars').replaceChildren(); let count = 0; pts.forEach((a, i) => { pts.slice(i + 1).forEach(b => { if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 165) { count++; $('links').append(el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#50d5e8', 'stroke-dasharray': '5 5', opacity: .8 })) } }); const g = el('g', { transform: `translate(${a[0]} ${a[1]})` }); g.append(el('circle', { r: 30, fill: '#50d5e8', 'fill-opacity': .06, stroke: '#50d5e8', 'stroke-opacity': .35 }), el('rect', { x: -17, y: -9, width: 34, height: 18, rx: 5, fill: '#50d5e8' }), el('rect', { x: -5, y: -6, width: 10, height: 12, rx: 2, fill: '#101c2b' }), el('text', { x: 0, y: -20, 'text-anchor': 'middle', fill: '#f0f5fa', 'font-size': 11 }, `V0${i + 1}`)); $('cars').append(g) }); $('linkCount').textContent = `${count} illustrative proximity links`; } function frame(now) { if (running) { t += Math.min((now - last) / 1000, .05); draw() } last = now; requestAnimationFrame(frame) } $('motion').textContent = running ? 'Pause motion' : 'Play motion'; $('motion').onclick = () => { running = !running; $('motion').textContent = running ? 'Pause motion' : 'Play motion' }; draw(); requestAnimationFrame(frame);
+        function triangle() { const a = +$('ab').value, b = +$('ac').value, c = +$('bc').value; for (const [id, v] of [['ab', a], ['ac', b], ['bc', c]]) $(id + 'O').textContent = v.toFixed(1); const g = $('geometry'); g.replaceChildren(); if (a + b <= c || a + c <= b || b + c <= a) { $('result').textContent = 'Invalid or degenerate triangle. Adjust the distances.'; return } const x = (a * a + b * b - c * c) / (2 * a), y = Math.sqrt(Math.max(0, b * b - x * x)) * ($('reflect').checked ? -1 : 1); const min = Math.min(0, x), max = Math.max(a, x), s = Math.min(320 / (max - min), 135 / Math.max(Math.abs(y), .1)); const pts = [[40 - min * s, 170], [40 + (a - min) * s, 170], [40 + (x - min) * s, 170 - y * s]]; g.append(el('polygon', { points: pts.map(p => p.join(',')).join(' '), fill: '#50d5e8', 'fill-opacity': .1, stroke: '#50d5e8', 'stroke-width': 2 })); pts.forEach((p, i) => { g.append(el('circle', { cx: p[0], cy: p[1], r: 10, fill: '#50d5e8' }), el('text', { x: p[0], y: p[1] + 4, 'text-anchor': 'middle', fill: '#101c2b', 'font-size': 12, 'font-weight': 700 }, 'ABC'[i])) }); $('result').textContent = `C = (${x.toFixed(2)}, ${y.toFixed(2)}) m`; }
+        function scale() { const n = +$('n').value, k = Math.min(+$('k').value, n - 1), f = +$('f').value, p = +$('p').value; for (const [id, v] of [['n', n], ['k', k], ['f', f], ['p', p]]) $(id + 'O').textContent = v; $('full').textContent = (n * (n - 1) / 2).toLocaleString() + ' edges'; $('sparse').textContent = Math.round(n * k / 2).toLocaleString() + ' edges'; $('rate').textContent = (n * f * p / 1000).toLocaleString() + ' kB/s'; } for (const id of ['ab', 'ac', 'bc', 'reflect']) $(id).addEventListener('input', triangle); for (const id of ['n', 'k', 'f', 'p']) $(id).addEventListener('input', scale); triangle(); scale();
+    </script>
+</body>
+
+</html>

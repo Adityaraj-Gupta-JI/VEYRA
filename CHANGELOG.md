@@ -20,3 +20,10 @@
 ## 2026-12-26 — Foundation
 - Initialize repository structure and documentation placeholders.
 - Foundation commit: `34f21134a49f4985aa70ae27b44671764d52e242`.
+
+## Interactive project explainer
+
+- Added a standalone HTML presentation with embedded CSS, JavaScript and SVG illustrations.
+- Added illustrative vehicle networking, relative localization and scalability experiments.
+- Documented the current engineering baseline and proposed research roadmap.
+- Preserved offline operation without additional dependencies or deployment configuration.

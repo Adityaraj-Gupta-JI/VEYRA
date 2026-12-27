@@ -43,5 +43,13 @@ Clone the repository using `git clone https://github.com/Adityaraj-Gupta-JI/VEYR
 ## Research boundaries
 VEYRA is not a collision avoidance system, an automotive-certified V2X implementation or a replacement for commercial navigation services. Simulation is not physical validation. The current firmware design is master-peer, not a decentralized mesh.
 
+## Interactive project explainer
+
+The [VEYRA interactive explainer](apps/explainer/index.html) provides a standalone overview of the project, its architecture, localization research and development roadmap.
+
+Download or clone the repository and open the HTML file in a browser. No dependencies or local server are required.
+
+The explainer uses synthetic visualizations and analytical models. It does not represent validated physical experiments.
+
 ## Contribution and attribution
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CITATION.md](CITATION.md) and [SECURITY.md](SECURITY.md). Original team attribution and licensing remain pending confirmation. Public visibility does not itself grant a reuse license.
